@@ -1385,7 +1385,7 @@ public final class HttpUtils {
 					Util.copyStream(oInputStream, oBytearrayOutputStream);
 					String sResult = oBytearrayOutputStream.toString();
 					
-					WasdiLog.debugLog("HttpUtils.obtainOpenidConnectToken: got result: "  + sResult);
+					WasdiLog.debugLog("HttpUtils.obtainOpenidConnectToken: got result.");
 
 					JSONObject oJson = new JSONObject(sResult);
 					String sToken = oJson.optString(sTokeKey, null);
