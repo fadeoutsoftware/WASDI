@@ -3838,7 +3838,7 @@ public class ProcessorsResource  {
 	 * @param sGitRepositoryUrl Git repository URL to validate
 	 * @return true when the URL matches the supported public Git repository format
 	 */
-	private boolean isValidPublicGitRepositoryUrl(String sGitRepositoryUrl) {
+	static boolean isValidPublicGitRepositoryUrl(String sGitRepositoryUrl) {
 		if (Utils.isNullOrEmpty(sGitRepositoryUrl)) {
 			return false;
 		}

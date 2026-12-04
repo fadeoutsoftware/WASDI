@@ -7,13 +7,17 @@ import java.util.regex.Pattern;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.mongodb.BasicDBObject;
+import com.mongodb.MongoException;
 import com.mongodb.client.FindIterable;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.result.DeleteResult;
 import com.mongodb.client.result.UpdateResult;
 
+import wasdi.shared.business.aimodels.AITrainingProcessor;
 import wasdi.shared.business.processors.Processor;
+import wasdi.shared.business.processors.ProcessorTypes;
 import wasdi.shared.config.WasdiConfig;
 import wasdi.shared.data.interfaces.IProcessorRepositoryBackend;
 import wasdi.shared.utils.Utils;
@@ -127,6 +131,54 @@ public class MongoProcessorRepositoryBackend extends MongoRepository implements 
 		}
 
 		return aoReturnList;
+	}
+
+	@Override
+	public List<Processor> getProcessorsByUserAndType(String sUserId, String sType) {
+		final List<Processor> aoReturnList = new ArrayList<>();
+
+		try {
+			Document oFilter = new Document("userId", sUserId).append("type", sType);
+			FindIterable<Document> oWSDocuments = getCollection(m_sThisCollection).find(oFilter);
+			fillList(aoReturnList, oWSDocuments, Processor.class);
+		} catch (Exception oEx) {
+			WasdiLog.errorLog("ProcessorRepository.getProcessorsByUserAndType: error ", oEx);
+		}
+
+		return aoReturnList;
+	}
+
+	@Override
+	public List<AITrainingProcessor> getAITrainingProcessors() {
+		List<AITrainingProcessor> aoReturnList = new ArrayList<>();
+
+		try {
+			FindIterable<Document> oWSDocuments = getCollection(m_sThisCollection)
+					.find(new Document("type", ProcessorTypes.GPU_TRAINING_PYTORCH))
+					.sort(new Document("_id", 1));
+			fillList(aoReturnList, oWSDocuments, AITrainingProcessor.class);
+		} catch (MongoException oEx) {
+			WasdiLog.errorLog("ProcessorRepository.getAITrainingProcessors: error ", oEx);
+			throw new IllegalStateException("Unable to retrieve AI training processors", oEx);
+		}
+
+		return aoReturnList;
+	}
+
+	@Override
+	public AITrainingProcessor getAITrainingProcessor(String sProcessorId) {
+		try {
+			Document oFilter = new Document("processorId", sProcessorId)
+					.append("type", ProcessorTypes.GPU_TRAINING_PYTORCH);
+			Document oDocument = getCollection(m_sThisCollection).find(oFilter).first();
+			if (oDocument == null) {
+				return null;
+			}
+			return s_oMapper.readValue(oDocument.toJson(), AITrainingProcessor.class);
+		} catch (JsonProcessingException | MongoException oEx) {
+			WasdiLog.errorLog("ProcessorRepository.getAITrainingProcessor: error ", oEx);
+			throw new IllegalStateException("Unable to retrieve AI training processor", oEx);
+		}
 	}
 
 	@Override

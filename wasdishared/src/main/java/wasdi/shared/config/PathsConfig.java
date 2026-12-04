@@ -158,6 +158,14 @@ public class PathsConfig {
 		String sProcessorFolder = sDownloadRootPath + "processors" + File.separator + sProcessorName + File.separator;
 		return sProcessorFolder;
 	}
+
+	/**
+	 * Get the storage folder for a model ID.
+	 */
+	public static String getAiModelPath(String sModelId) {
+		String sModelPath = getWasdiBasePath() + "aimodels" + File.separator + sModelId + File.separator;
+		return sModelPath;
+	}
 	
 	/**
 	 * Get the base path of images in WASDI

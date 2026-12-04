@@ -1,5 +1,6 @@
 package wasdi.shared.data.factories;
 
+import wasdi.shared.data.interfaces.IAIModelsRepositoryBackend;
 import wasdi.shared.data.interfaces.IAppPaymentRepositoryBackend;
 import wasdi.shared.data.interfaces.IAppsCategoriesRepositoryBackend;
 import wasdi.shared.data.interfaces.ICloudProviderRepositoryBackend;
@@ -43,6 +44,8 @@ import wasdi.shared.data.interfaces.labelling.ILabellingTemplateRepositoryBacken
  * Centralized factory contract for repository backends.
  */
 public interface IDataRepositoryFactory {
+
+    IAIModelsRepositoryBackend createAIModelsRepository();
 
     IAppPaymentRepositoryBackend createAppPaymentRepository();
 

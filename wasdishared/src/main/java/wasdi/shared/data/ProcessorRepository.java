@@ -3,6 +3,7 @@ package wasdi.shared.data;
 import java.util.Date;
 import java.util.List;
 
+import wasdi.shared.business.aimodels.AITrainingProcessor;
 import wasdi.shared.business.processors.Processor;
 import wasdi.shared.data.factories.DataRepositoryFactoryProvider;
 import wasdi.shared.data.interfaces.IProcessorRepositoryBackend;
@@ -63,6 +64,32 @@ public class ProcessorRepository {
      */
     public List<Processor> getProcessorByUser(String sUserId) {
 		return m_oBackend.getProcessorByUser(sUserId);
+    }
+
+    /**
+     * Get processors matching both the owner user ID and processor type.
+     * @param sUserId Id of the processor's owner
+     * @param sType Processor type
+     * @return List of matching processors
+     */
+    public List<Processor> getProcessorsByUserAndType(String sUserId, String sType) {
+		return m_oBackend.getProcessorsByUserAndType(sUserId, sType);
+    }
+
+    /**
+     * Get all PyTorch training processors with their AI-specific fields.
+     * Visibility filtering is performed by the caller.
+     */
+    public List<AITrainingProcessor> getAITrainingProcessors() {
+		return m_oBackend.getAITrainingProcessors();
+    }
+
+    /**
+     * Get a PyTorch training processor by ID with its AI-specific fields.
+     * Visibility filtering is performed by the caller.
+     */
+    public AITrainingProcessor getAITrainingProcessor(String sProcessorId) {
+		return m_oBackend.getAITrainingProcessor(sProcessorId);
     }
 
 	public List<Processor> findProcessorsByPartialName(String sPartialName) {

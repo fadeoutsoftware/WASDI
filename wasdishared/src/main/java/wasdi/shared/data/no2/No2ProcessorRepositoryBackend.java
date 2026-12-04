@@ -15,6 +15,7 @@ import org.dizitart.no2.collection.NitriteCollection;
 import org.dizitart.no2.common.SortOrder;
 import org.dizitart.no2.filters.Filter;
 
+import wasdi.shared.business.aimodels.AITrainingProcessor;
 import wasdi.shared.business.processors.Processor;
 import wasdi.shared.config.WasdiConfig;
 import wasdi.shared.data.interfaces.IProcessorRepositoryBackend;
@@ -128,6 +129,21 @@ public class No2ProcessorRepositoryBackend extends No2Repository implements IPro
 			WasdiLog.errorLog("No2ProcessorRepositoryBackend.getProcessorByUser: error", oEx);
 		}
 		return aoReturnList;
+	}
+
+	@Override
+	public List<Processor> getProcessorsByUserAndType(String sUserId, String sType) {
+		throw new UnsupportedOperationException("getProcessorsByUserAndType is not supported by NO2 yet");
+	}
+
+	@Override
+	public List<AITrainingProcessor> getAITrainingProcessors() {
+		throw new UnsupportedOperationException("getAITrainingProcessors is not supported by NO2 yet");
+	}
+
+	@Override
+	public AITrainingProcessor getAITrainingProcessor(String sProcessorId) {
+		throw new UnsupportedOperationException("getAITrainingProcessor is not supported by NO2 yet");
 	}
 
 	@Override

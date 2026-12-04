@@ -1,6 +1,7 @@
 package wasdi.shared.data.no2;
 
 import wasdi.shared.data.factories.IDataRepositoryFactory;
+import wasdi.shared.data.interfaces.IAIModelsRepositoryBackend;
 import wasdi.shared.data.interfaces.IAppPaymentRepositoryBackend;
 import wasdi.shared.data.interfaces.IAppsCategoriesRepositoryBackend;
 import wasdi.shared.data.interfaces.ICloudProviderRepositoryBackend;
@@ -53,6 +54,11 @@ import wasdi.shared.data.no2.labelling.No2LabellingTemplatesRepositoryBackend;
  * currently fallback to Mongo factory until each backend is ported.
  */
 public class No2DataRepositoryFactory implements IDataRepositoryFactory {
+
+	@Override
+	public IAIModelsRepositoryBackend createAIModelsRepository() {
+		throw new UnsupportedOperationException("AI models repository is not supported by NO2 yet");
+	}
 
 	private final IDataRepositoryFactory m_oMongoFactory;
 

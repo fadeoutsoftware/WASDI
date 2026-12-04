@@ -26,6 +26,7 @@ public class ProcessorTypes {
 	public static String PERSONALIZED_DOCKER = "personalized_docker";
 	public static String PYTHON312_UBUNTU24 = "python312";
 	public static String LOCAL_PYTHON312 = "local_python312";
+	public static String GPU_TRAINING_PYTORCH = "gpu_training_pytorch";
 
 	/**
 	 * Detect if a processor support the source code from GIT
@@ -43,7 +44,8 @@ public class ProcessorTypes {
 				|| PYTHON_PIP_2_UBUNTU_20.equals(sProcessorType)
 				|| JAVA_17_UBUNTU_22.equals(sProcessorType)
 				|| PERSONALIZED_DOCKER.equals(sProcessorType)
-				|| PYTHON312_UBUNTU24.equals(sProcessorType);
+				|| PYTHON312_UBUNTU24.equals(sProcessorType)
+				|| GPU_TRAINING_PYTORCH.equals(sProcessorType);
 	}
 	
 	
@@ -68,6 +70,7 @@ public class ProcessorTypes {
 		else if (sProcessorType.equals(PERSONALIZED_DOCKER)) return "personalized_docker";
 		else if (sProcessorType.equals(PYTHON312_UBUNTU24)) return "python312";
 		else if (sProcessorType.equals(LOCAL_PYTHON312)) return "local_python312";
+		else if (sProcessorType.equals(GPU_TRAINING_PYTORCH)) return "gpu_training_pytorch";
 		return "";
 	}
 	
@@ -94,7 +97,8 @@ public class ProcessorTypes {
 		return CONDA.equals(sProcessorType)
 				|| PIP_ONESHOT.equals(sProcessorType)
 				|| PERSONALIZED_DOCKER.equals(sProcessorType)
-				|| PYTHON312_UBUNTU24.equals(sProcessorType);		
+				|| PYTHON312_UBUNTU24.equals(sProcessorType)
+				|| GPU_TRAINING_PYTORCH.equals(sProcessorType);		
 	}	
 	
 }

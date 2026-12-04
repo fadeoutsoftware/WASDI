@@ -134,9 +134,13 @@ public abstract class WasdiProcessorEngine {
 			WasdiLog.debugLog("WasdiProcessorEngine.getProcessorEngine: return processor of type LOCAL_PYTHON312");
 			return new LocalProcessorEngine();
 		}
+		else if (sType.equals(ProcessorTypes.GPU_TRAINING_PYTORCH)) {
+			WasdiLog.debugLog("WasdiProcessorEngine.getProcessorEngine: return processor of type LOCAL_PYTHON312");
+			return new GpuTrainingPyTorch();			
+		}
 		else {
 			WasdiLog.warnLog("WasdiProcessorEngine.getProcessorEngine: DEFAULT CASE (type "  + sType+ " not recognized) return processor of type UbuntuPython37ProcessorEngine");
-			return new UbuntuPython37ProcessorEngine();
+			return new Python312Ubuntu24ProcessorEngine();
 		}
 	}
 

@@ -1,6 +1,7 @@
 package wasdi.shared.data.sqlite;
 
 import wasdi.shared.data.factories.IDataRepositoryFactory;
+import wasdi.shared.data.interfaces.IAIModelsRepositoryBackend;
 import wasdi.shared.data.interfaces.IAppPaymentRepositoryBackend;
 import wasdi.shared.data.interfaces.IAppsCategoriesRepositoryBackend;
 import wasdi.shared.data.interfaces.ICloudProviderRepositoryBackend;
@@ -49,6 +50,11 @@ import wasdi.shared.data.sqlite.labelling.SqliteLabellingTemplatesRepositoryBack
  * Mongo implementation of centralized repository backend factory.
  */
 public class SqliteDataRepositoryFactory implements IDataRepositoryFactory {
+
+    @Override
+    public IAIModelsRepositoryBackend createAIModelsRepository() {
+        throw new UnsupportedOperationException("AI models repository is not supported by SQLite yet");
+    }
 
     @Override
     public IAppPaymentRepositoryBackend createAppPaymentRepository() {
