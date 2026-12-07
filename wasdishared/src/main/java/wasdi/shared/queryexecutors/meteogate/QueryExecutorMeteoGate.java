@@ -201,24 +201,31 @@ public class QueryExecutorMeteoGate extends EDRQueryExecutor{
                     return null;
                 }
 
-                String sStationName =oPropsJson.optString("name");
+                String sStationName = oPropsJson.optString("name");
                 JSONArray aoParametersNames = oPropsJson.optJSONArray("parameter-name");
                 String sTimeseriesLink = oPropsJson.optString("timeseries-link");
                 JSONArray aoParameterNames = oPropsJson.optJSONArray("parameter-name");
                 String sParameterName = "";
+                
                 if (aoParameterNames != null && !aoParameterNames.isEmpty()) sParameterName = aoParameterNames.optString(0);
+                
                 String sTimeseriesDataLink = getDataUrl(sTimeseriesLink, sParameterName);
+                
                 if (sTimeseriesDataLink == null) {
                     WasdiLog.warnLog("QueryExecutorMeteoGate.executeAndRetrieve. No data link for station " + sStationName);
                     continue;
                 }
+                
                 String sWMOOscarStationId = oFeature.optString("id");
 
                 if (aoParametersNames == null || aoParametersNames.isEmpty() || sTimeseriesLink == null) {
                     WasdiLog.warnLog("QueryExecutorMeteoGate.executeAndRetrieve. Observation not available for station " + sStationName + "(id: " + sWMOOscarStationId + ")");
                     continue;
                 }
-
+                
+                // sometimes the station names contain slashes that could cause problems in the file paths. Therefore, we remove them
+                sStationName = sStationName.replace("/", "_");
+                
                 String sObservation = oQueryVM.productType;
                 String sStartDate = oQueryVM.startFromDate.substring(0, 10);
                 String sEndDate = oQueryVM.endFromDate.substring(0, 10);
@@ -276,7 +283,7 @@ public class QueryExecutorMeteoGate extends EDRQueryExecutor{
 
         try {
 
-            HttpCallResponse oResponse =httpGet(sUrl);
+            HttpCallResponse oResponse = httpGet(sUrl);
 
             if (oResponse == null) {
                     WasdiLog.warnLog("QueryExecutorMeteoGate.getDataUrl. HTTP response is null");
