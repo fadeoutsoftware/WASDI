@@ -193,6 +193,8 @@ public abstract class QueryTranslator {
 
 	private static final String s_sPLATFORMNAME_METEOGATE = "platformname:MeteoGate";
 
+	private static final String s_sPLATFORMNAME_NOAA_NCEI = "platformname:GHCNh";
+
 	/**
 	 * Token of product type
 	 */
@@ -714,7 +716,11 @@ public abstract class QueryTranslator {
 			
 			if (!bFound) {
 				bFound = parseLake3DWasdi(sQuery, oResult);
-			}			
+			}
+			
+			if (!bFound) {
+				bFound = parseNOAA_NCEI(sQuery, oResult); 
+			}
 						
 			if (Utils.isNullOrEmpty(oResult.platformName)) {
 				WasdiLog.debugLog("QueryTranslator.parseWasdiClientQuery: platformName not found: try to read the generic one");
@@ -1486,6 +1492,18 @@ public abstract class QueryTranslator {
 			oResult.platformName = Platforms.METEO_GATE;
 			oResult.productType = extractValue(sQuery, "observation");
 			oResult.sensorMode = extractValue(sQuery, "outputformat");
+			return true;
+		}
+		return false;
+	}
+
+	private boolean parseNOAA_NCEI(String sQuery, QueryViewModel oResult) {
+		if (sQuery.contains(QueryTranslator.s_sPLATFORMNAME_NOAA_NCEI)) {
+			sQuery = removePlatformToken(sQuery, s_sPLATFORMNAME_NOAA_NCEI);
+			oResult.platformName = Platforms.GHCNh;
+			oResult.productType = extractValue(sQuery, "observation");
+			oResult.sensorMode = extractValue(sQuery, "outputformat");
+			oResult.polarisation = extractValue(sQuery, "year");
 			return true;
 		}
 		return false;

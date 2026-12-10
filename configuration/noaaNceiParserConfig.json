@@ -1,0 +1,3 @@
+{
+    "stationsListFilePath": "{{ sWasdiConfigurationRootDirectoryPath }}/ghcnh-station-list.txt"
+}

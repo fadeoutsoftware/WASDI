@@ -1513,7 +1513,7 @@
 			"indexvalue": "LAKE3DWASDI",
 			"ispublic": true,
 			"filters": []
-		},		
+		},
 		{
 			"name": "TERESA SUP",
 			"indexname": "platformname",
@@ -1591,8 +1591,34 @@
 				{
 					"indexname": "outputformat",
 					"indexlabel": "output format",
-					"indexvalues": "csv|zarr",
+					"indexvalues": "csv",
 					"indexvalue": "csv"
+				}
+			]
+		},
+		{
+			"name": "GHCNh",
+			"indexname": "platformname",
+			"indexvalue": "GHCNh",
+			"ispublic": true,
+			"filters": [
+				{
+					"indexname": "observation",
+					"indexlabel": "observation",
+					"indexvalues": "all|temperature|sea_level_pressure|station_level_pressure|pressure_3hr_change|wind_speed|wind_direction|wind_gust|precipitation_5_minute|precipitation_15_minute|precipitation_3_hour|precipitation_6_hour|precipitation_9_hour|precipitation_12_hour|precipitation_15_hour|precipitation_18_hour|precipitation_21_hour|precipitation_24_hour",
+					"indexvalue": "temperature"
+				},
+				{
+					"indexname": "outputformat",
+					"indexlabel": "output format",
+					"indexvalues": "csv",
+					"indexvalue": "csv"
+				},
+				{
+					"indexname": "year",
+					"indexlabel": "year",
+					"indexhint": "(from 1718)",
+					"indexvalues": ""
 				}
 			]
 		}

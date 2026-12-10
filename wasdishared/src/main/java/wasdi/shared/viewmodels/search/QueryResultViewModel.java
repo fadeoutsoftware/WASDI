@@ -63,7 +63,7 @@ public class QueryResultViewModel {
 	 */
 	protected String footprint="";
 	/**
-	 * WKT Point (as an alternative to the footprint)
+	 * WKT Point (as an alternative to the footprint). E.g. "POINT(Longitude Latitude)"
 	 */
 	protected String latLonPoint="";
 	/**
