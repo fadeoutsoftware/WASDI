@@ -105,12 +105,19 @@ public class QueryExecutorNoaaNcei extends QueryExecutor {
                 return null;
             }
 
+            String sObservation = oQueryVM.productType;
+
+            if (sObservation == null || sObservation.isBlank()) {
+                WasdiLog.debugLog("QueryExecutorNoaaNcei.executeCount. No observation specified");
+                return null;
+            }
+
             String sFormat = oQueryVM.sensorMode;
 
             List<NoaaStation> oStations = getStations(oQueryVM.north, oQueryVM.west, oQueryVM.south, oQueryVM.east);
 
             return oStations.stream()
-                    .map(oStation -> buildResult(oStation, sYear, sFormat))
+                    .map(oStation -> buildResult(oStation, sYear, sFormat, sObservation))
                     .collect(Collectors.toList());
 
         } catch (Exception oEx) {
@@ -119,10 +126,10 @@ public class QueryExecutorNoaaNcei extends QueryExecutor {
         return null;
     }
 
-    private QueryResultViewModel buildResult(NoaaStation oStation, String sYear, String sFormat) {
+    private QueryResultViewModel buildResult(NoaaStation oStation, String sYear, String sFormat, String sObservation) {
         String sHyperlink = "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/index.html#hourly/access/by-year/%s/psv/GHCNh_%s_%s.psv".formatted(sYear, oStation.getId(), sYear);
-        String sTitle = "GHCNh_%s_%s_%s.%s".formatted(oStation.getId(), oStation.getName(), sYear, sFormat);
-        String sLink = "%s,%s,%s".formatted(sHyperlink, sFormat, sTitle);
+        String sTitle = "GHCNh_%s_%s_%s_%s.%s".formatted(oStation.getId(), oStation.getName(), sYear, sObservation, sObservation, sFormat);
+        String sLink = "%s;%s;%s".formatted(sHyperlink, sFormat, sTitle);
         String sLatLonPoint ="POINT(" + oStation.getLongitude() + " " + oStation.getLatitude() + ")";
 
         QueryResultViewModel oResult = new QueryResultViewModel();
