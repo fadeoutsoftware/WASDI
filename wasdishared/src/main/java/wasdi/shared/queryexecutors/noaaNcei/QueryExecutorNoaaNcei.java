@@ -139,7 +139,7 @@ public class QueryExecutorNoaaNcei extends QueryExecutor {
         if (!sHyperlink.endsWith("/")) sHyperlink += "/";
         sHyperlink += "access/by-year/%s/psv/GHCNh_%s_%s.psv".formatted(sYear, oStation.getId(), sYear);
 
-        String sTitle = "GHCNh_%s_%s_%s_%s.%s".formatted(oStation.getId(), oStation.getName(), sYear, sObservation, sObservation, sFormat);
+        String sTitle = "GHCNh_%s_%s_%s_%s.%s".formatted(oStation.getId(), oStation.getName(), sYear, sObservation, sFormat).replace("/", "-");
         String sLink = "%s;%s;%s".formatted(sHyperlink, sFormat, sTitle);
         String sLatLonPoint ="POINT(" + oStation.getLongitude() + " " + oStation.getLatitude() + ")";
 
