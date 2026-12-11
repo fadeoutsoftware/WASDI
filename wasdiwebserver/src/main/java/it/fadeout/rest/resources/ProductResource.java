@@ -1321,7 +1321,7 @@ public class ProductResource {
                 return PrimitiveResult.getInvalid();
             }
 
-            String sXAxisLabel = "timestamp";       // we assume that the column representing the timestamps has a fixed name
+            String sXAxisLabel = oChartRequest.getXAxis();       // we assume that the column representing the timestamps has a fixed name
             Map<String, List<String>> oColumns = WasdiFileUtils.extractColumnsFromCSV(oProduct.getPath(), Arrays.asList(sXAxisLabel, sDataLabel));
             String sChartJson = buildTimeSeriesChart(oColumns, sChartType, sXAxisLabel, sDataLabel);
 
@@ -1349,11 +1349,18 @@ public class ProductResource {
         ArrayNode aoSeries = oChart.putArray("chart-data").addObject()
                 .put("name", "").putArray("series");
 
+        int iMissingTimestamps = 0;
+        int iValidValues = 0;
         for (int iIndex = 0; iIndex < asTimestamps.size(); iIndex++) {
             String sTimestamp = asTimestamps.get(iIndex);
             String sValue = asValues.get(iIndex);
-            if (sTimestamp == null || sTimestamp.isBlank() || sValue == null || sValue.isBlank()) {
-                throw new IllegalArgumentException("Missing timestamp or value at observation " + (iIndex + 1));
+            if (sTimestamp == null || sTimestamp.isBlank()) {
+                iMissingTimestamps++;
+                continue;
+            }
+            if (sValue == null || sValue.isBlank()) {
+                aoSeries.addObject().put("name", sTimestamp).putNull("value");
+                continue;
             }
             double dValue;
             try {
@@ -1365,6 +1372,13 @@ public class ProductResource {
                 throw new IllegalArgumentException("Non-finite value at observation " + (iIndex + 1));
             }
             aoSeries.addObject().put("name", sTimestamp).put("value", dValue);
+            iValidValues++;
+        }
+        if (iMissingTimestamps > 0) {
+            WasdiLog.warnLog("ProductResource.buildTimeSeriesChart: skipped " + iMissingTimestamps + " observations with missing timestamps");
+        }
+        if (iValidValues == 0) {
+            throw new IllegalArgumentException("CSV chart contains no valid observations");
         }
         return oChart.toString();
     }
