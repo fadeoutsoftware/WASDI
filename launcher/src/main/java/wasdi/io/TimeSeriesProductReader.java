@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import wasdi.io.CsvProductReader.CoordinateBounds;
 import wasdi.shared.utils.WasdiFileUtils;
 import wasdi.shared.utils.log.WasdiLog;
 import wasdi.shared.viewmodels.products.BandViewModel;
@@ -18,6 +17,17 @@ import wasdi.shared.viewmodels.products.NodeGroupViewModel;
 import wasdi.shared.viewmodels.products.ProductViewModel;
 
 public class TimeSeriesProductReader extends WasdiProductReader {
+
+    public static class CoordinateBounds {
+        public double minLat = Double.MAX_VALUE;
+        public double maxLat = -Double.MAX_VALUE;
+        public double minLon = Double.MAX_VALUE;
+        public double maxLon = -Double.MAX_VALUE;
+
+        public boolean hasData() {
+            return minLat != Double.MAX_VALUE;
+        }
+    }
 
     String m_sColumnSeparator;
     String m_sTimeColumn;
