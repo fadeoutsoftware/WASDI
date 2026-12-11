@@ -40,6 +40,14 @@ public class QueryExecutorNoaaNcei extends QueryExecutor {
 
     }
 
+    @Override
+	public String getUriFromProductName(String sProduct, String sProtocol, String sOriginalUrl, String sPlatform) {
+		if (sProduct.toLowerCase().startsWith("ghcnh")) {
+			return sOriginalUrl;
+		}
+		return null;
+	}
+
 
     @Override
     public int executeCount(String sQuery) {
@@ -127,7 +135,10 @@ public class QueryExecutorNoaaNcei extends QueryExecutor {
     }
 
     private QueryResultViewModel buildResult(NoaaStation oStation, String sYear, String sFormat, String sObservation) {
-        String sHyperlink = "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/index.html#hourly/access/by-year/%s/psv/GHCNh_%s_%s.psv".formatted(sYear, oStation.getId(), sYear);
+        String sHyperlink = m_sNoaaNceiBaseUrl;
+        if (!sHyperlink.endsWith("/")) sHyperlink += "/";
+        sHyperlink += "access/by-year/%s/psv/GHCNh_%s_%s.psv".formatted(sYear, oStation.getId(), sYear);
+
         String sTitle = "GHCNh_%s_%s_%s_%s.%s".formatted(oStation.getId(), oStation.getName(), sYear, sObservation, sObservation, sFormat);
         String sLink = "%s;%s;%s".formatted(sHyperlink, sFormat, sTitle);
         String sLatLonPoint ="POINT(" + oStation.getLongitude() + " " + oStation.getLatitude() + ")";

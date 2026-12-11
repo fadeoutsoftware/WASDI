@@ -105,10 +105,14 @@ public class NoaaNceiProviderAdapter extends ProviderAdapter {
                     throw new IOException("NOAA PSV header has fewer than 11 columns");
                 }
                 List<Integer> aiSelectedColumns = new ArrayList<>();
+                List<Integer> aiExactObservationColumns = new ArrayList<>();
                 boolean bObservationFound = false;
                 for (int i = 0; i < asHeaders.length; i++) {
-                    boolean bMatchesObservation = asHeaders[i].trim().startsWith(sObservation);
-                    if (i < 11 || bMatchesObservation) {
+                    String sColumnName = asHeaders[i].trim();
+                    boolean bMatchesObservation = sColumnName.startsWith(sObservation);
+                    if (sColumnName.equals(sObservation)) {
+                        aiExactObservationColumns.add(i);
+                    } else if (i < 11 || bMatchesObservation) {
                         aiSelectedColumns.add(i);
                     }
                     bObservationFound |= bMatchesObservation;
@@ -116,6 +120,7 @@ public class NoaaNceiProviderAdapter extends ProviderAdapter {
                 if (!bObservationFound) {
                     throw new IOException("No NOAA columns start with observation prefix: " + sObservation);
                 }
+                aiSelectedColumns.addAll(aiExactObservationColumns);
 
                 oTemporaryFile = Files.createTempFile(oSaveDirectory, "noaa-", ".tmp");
                 try (BufferedWriter oWriter = Files.newBufferedWriter(oTemporaryFile, StandardCharsets.UTF_8)) {
