@@ -20,7 +20,9 @@ public class GpuTrainingPyTorch extends Python312Ubuntu24ProcessorEngine  {
         m_asDockerTemplatePackages[6] = "datetime";
     }
 	
+	@Override
 	protected boolean supportsGitProcessorSource() {
 		return true;
 	}
+	
 }
