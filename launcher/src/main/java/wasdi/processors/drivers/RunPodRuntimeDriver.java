@@ -153,6 +153,31 @@ public class RunPodRuntimeDriver extends ContainerRuntimeDriver {
 		sendEndpointRequest("PATCH", URI.create(s_oServerlessUri + "/" + sEndpointId), oBody, 200);
 	}
 
+	private void ensureEndpointWorkers(String sEndpointId) throws IOException {
+		if (m_oDriverConfig == null || Utils.isNullOrEmpty(m_oDriverConfig.apiKey) || !isValidId(sEndpointId)) {
+			throw new IOException("Runpod API key and a valid endpoint ID are required");
+		}
+
+		URI oUri = URI.create(s_oServerlessUri + "/" + sEndpointId);
+		String sResponse = sendEndpointRequest("GET", oUri, null, 200);
+		JsonNode oEndpoint;
+		try {
+			oEndpoint = MongoRepository.s_oMapper.readTree(sResponse);
+		} catch (Exception oEx) {
+			throw new IOException("Runpod returned an invalid endpoint response");
+		}
+		JsonNode oMaxWorkers = oEndpoint == null ? null : oEndpoint.path("workers").path("max");
+		if (oMaxWorkers == null || !oMaxWorkers.isIntegralNumber() || !oMaxWorkers.canConvertToInt() || oMaxWorkers.asInt() < 0) {
+			throw new IOException("Runpod endpoint response is missing a valid maximum worker count");
+		}
+		if (oMaxWorkers.asInt() == 0) {
+			processWorkspaceLog("Runpod: restoring the endpoint maximum to one worker");
+			ObjectNode oBody = MongoRepository.s_oMapper.createObjectNode();
+			oBody.putObject("workers").put("max", 1);
+			sendEndpointRequest("PATCH", oUri, oBody, 200);
+		}
+	}
+
 	/**
 	 * Wrapper to send Http requests and check results
 	 * @param sMethod
@@ -293,9 +318,9 @@ public class RunPodRuntimeDriver extends ContainerRuntimeDriver {
 				return DRIVER_NAME.equals(oProcess.getRuntimeDriver()) ? oProcess.getRuntimeReference() : null;
 			}
 			
-			processWorkspaceLog("Waiting for a RunPod worker");
-			
 			String sEndpointId = oProcessor.getRunpodEndpointId();
+			ensureEndpointWorkers(sEndpointId);
+			processWorkspaceLog("Waiting for a RunPod worker");
 			
 			ObjectNode oBody = MongoRepository.s_oMapper.createObjectNode();
 			oBody.putObject("input")
@@ -342,6 +367,7 @@ public class RunPodRuntimeDriver extends ContainerRuntimeDriver {
 			return sReference;
 		} catch (IOException oEx) {
 			WasdiLog.errorLog("RunPodRuntimeDriver.run: " + oEx.getMessage());
+			processWorkspaceLog("Runpod: unable to start the job; check the launcher logs");
 		}
 		return null;
 	}
