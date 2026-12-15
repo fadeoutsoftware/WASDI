@@ -16,18 +16,28 @@ import wasdi.shared.viewmodels.products.MetadataViewModel;
 import wasdi.shared.viewmodels.products.NodeGroupViewModel;
 import wasdi.shared.viewmodels.products.ProductViewModel;
 
-/**
- * CsvProductReader
- */
-public class CsvProductReader extends WasdiProductReader {
+public class TimeSeriesProductReader extends WasdiProductReader {
 
-    public CsvProductReader(File oProductFile) {
-		super(oProductFile);
-	}
+    public static class CoordinateBounds {
+        public double minLat = Double.MAX_VALUE;
+        public double maxLat = -Double.MAX_VALUE;
+        public double minLon = Double.MAX_VALUE;
+        public double maxLon = -Double.MAX_VALUE;
+
+        public boolean hasData() {
+            return minLat != Double.MAX_VALUE;
+        }
+    }
+
+    String m_sColumnSeparator;
+    String m_sTimeColumn;
+
+    public TimeSeriesProductReader(File oProductFile) {
+        super(oProductFile);
+    }
 
     @Override
     public ProductViewModel getProductViewModel() {
-
         ProductViewModel oViewModel = new ProductViewModel();
 
         String sFileName = m_oProductFile != null ? m_oProductFile.getName() : "no_file_name";
@@ -49,12 +59,12 @@ public class CsvProductReader extends WasdiProductReader {
         try {
             asColumnsName = readFileFirstLine(m_oProductFile);
         } catch (Exception oE) {
-            WasdiLog.errorLog("CsvProductReader.getProductViewModel. Error reading first line", oE);
+            WasdiLog.errorLog("TimeSeriesProductReader.getProductViewModel. Error reading first line", oE);
         }
         
         if ( asColumnsName == null 
             || asColumnsName.isEmpty() 
-            || !asColumnsName.contains("timestamp") // for time series, this should be a standard column
+            || !asColumnsName.contains(m_sTimeColumn) // for time series, this should be a standard column
             || asColumnsName.size() < 2) 
             return oViewModel;
         
@@ -62,24 +72,24 @@ public class CsvProductReader extends WasdiProductReader {
 
         String sDataColumn = asColumnsName.get(asColumnsName.size() - 1);
 
-        ChartMetadataViewModel oChartMetadataVM = new ChartMetadataViewModel("line", "timestamp", sDataColumn, sDataColumn);
+        ChartMetadataViewModel oChartMetadataVM = new ChartMetadataViewModel("line", m_sTimeColumn, sDataColumn, sDataColumn);
         oViewModel.setChartMetadata(oChartMetadataVM);
         	
 		return oViewModel;
-	}
+    }
 
     public List<String> readFileFirstLine(File m_oProductFile) throws IOException {
         if (m_oProductFile == null || !m_oProductFile.isFile()) {
-            WasdiLog.debugLog("CsvProductReader.readFileFirstLine. No product file");
+            WasdiLog.debugLog("TimeSeriesProductReader.readFileFirstLine. No product file");
             return new ArrayList<>();
         }
         // Read first line
         try (BufferedReader oReader = new BufferedReader(new FileReader(m_oProductFile))) {
             String sFirstLine = oReader.readLine();   
             if (sFirstLine != null) 
-                return Arrays.asList(sFirstLine.split(","));
+                return Arrays.asList(sFirstLine.split(m_sColumnSeparator));
         }
-        WasdiLog.debugLog("CsvProductReader.readFileFirstLine. Empty file");
+        WasdiLog.debugLog("TimeSeriesProductReader.readFileFirstLine. Empty file");
         return new ArrayList<>();
     }
 
@@ -97,31 +107,8 @@ public class CsvProductReader extends WasdiProductReader {
             );
             return boundingBoxPolygon;
         } catch (Exception oE) {
-            WasdiLog.errorLog("CsvProductReader.getProductBoundingBox. Error ", oE);
+            WasdiLog.errorLog("TimeSeriesProductReader.getProductBoundingBox. Error ", oE);
             return "";
-        }
-    }
-
-    @Override
-    public MetadataViewModel getProductMetadataViewModel() {
-        WasdiLog.warnLog("CsvProductReader.getProductMetadataViewModel. No metadata to read in a CSV file");
-        return null;
-    }
-
-    @Override
-	public File getFileForPublishBand(String sBand, String sLayerId, String sPlatform) {
-		return null;
-	}
-
-    // Holds min/max lat/lon values for a CSV file
-    public static class CoordinateBounds {
-        public double minLat = Double.MAX_VALUE;
-        public double maxLat = -Double.MAX_VALUE;
-        public double minLon = Double.MAX_VALUE;
-        public double maxLon = -Double.MAX_VALUE;
-        
-        public boolean hasData() {
-            return minLat != Double.MAX_VALUE; // True if we successfully read at least one valid row
         }
     }
 
@@ -139,15 +126,15 @@ public class CsvProductReader extends WasdiProductReader {
             }
 
             // determine the column names and their positions (indices)
-            String[] asHeaders = sHeaderLine.split(",");
+            String[] asHeaders = sHeaderLine.split(m_sColumnSeparator);
             int iLatIndex = -1;
             int iLonIndex = -1;
 
             for (int i = 0; i < asHeaders.length; i++) {
                 String sHeader = asHeaders[i].trim().toLowerCase();                
-                if (sHeader.equals("latitude") || sHeader.equals("lat")) 
+                if (sHeader.equalsIgnoreCase("latitude") || sHeader.equalsIgnoreCase("lat")) 
                     iLatIndex = i;
-                else if (sHeader.equals("longitude") || sHeader.equals("lon"))                    iLonIndex = i;
+                else if (sHeader.equalsIgnoreCase("longitude") || sHeader.equalsIgnoreCase("lon"))                    iLonIndex = i;
                 
             }
 
@@ -162,7 +149,7 @@ public class CsvProductReader extends WasdiProductReader {
             while ((sLine = oReader.readLine()) != null) {
                 if (sLine.trim().isEmpty()) continue;
 
-                String[] values = sLine.split(",");
+                String[] values = sLine.split(m_sColumnSeparator);
                 
                 // Ensure the row actually has enough columns to avoid ArrayIndexOutOfBoundsException
                 if (values.length <= Math.max(iLatIndex, iLonIndex)) {
@@ -191,11 +178,16 @@ public class CsvProductReader extends WasdiProductReader {
         return oBounds;
     }
 
-    public static void main(String[] args) throws Exception {
-        File oFile = new File("C:/Users/valentina.leone/Downloads/output.csv");
-        CsvProductReader oReader = new CsvProductReader(oFile);
-        ProductViewModel oView = oReader.getProductViewModel();
-        System.out.println(oReader.getProductBoundingBox());
+    @Override
+    public MetadataViewModel getProductMetadataViewModel() {
+        WasdiLog.warnLog("TimeSeriesProductReader.getProductMetadataViewModel. No metadata to read in a timeseries file");
+        return null;
     }
 
+        @Override
+	public File getFileForPublishBand(String sBand, String sLayerId, String sPlatform) {
+		return null;
+	}
+
+ 
 }

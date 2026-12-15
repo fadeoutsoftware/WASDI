@@ -102,7 +102,17 @@ public class WasdiProductReaderFactory {
 
 		if (oFile.getName().toLowerCase().startsWith("meteogate_") && oFile.getName().toLowerCase().endsWith(".csv")) {
 			WasdiLog.debugLog("WasdiProductReaderFactory.getProductReader: Creating CSV File Reader for MeteoGate file" + oFile.getName());
-			return new CsvProductReader(oFile);
+			return new MeteoGateProductReader(oFile);
+		}
+
+		if (oFile.getName().toLowerCase().startsWith("ghcnh_")) {
+			if (oFile.getName().toLowerCase().endsWith(".psv")) {
+				WasdiLog.debugLog("WasdiProductReaderFactory.getProductReader: Creating PSV File Reader for file" + oFile.getName());
+				return new PsvProductReader(oFile);
+			}
+			if (oFile.getName().toLowerCase().endsWith(".csv")) {
+				return new GHCNhProductReader(oFile);
+			}
 		}
 
 
