@@ -1,6 +1,7 @@
 package wasdi.shared.data.mongo;
 
 import wasdi.shared.data.factories.IDataRepositoryFactory;
+import wasdi.shared.data.interfaces.IAIModelsRepositoryBackend;
 import wasdi.shared.data.interfaces.IAppPaymentRepositoryBackend;
 import wasdi.shared.data.interfaces.IAppsCategoriesRepositoryBackend;
 import wasdi.shared.data.interfaces.ICloudProviderRepositoryBackend;
@@ -49,6 +50,11 @@ import wasdi.shared.data.mongo.labelling.MongoLabellingTemplatesRepositoryBacken
  * Mongo implementation of centralized repository backend factory.
  */
 public class MongoDataRepositoryFactory implements IDataRepositoryFactory {
+
+    @Override
+    public IAIModelsRepositoryBackend createAIModelsRepository() {
+        return new MongoAIModelsRepositoryBackend();
+    }
 
     @Override
     public IAppPaymentRepositoryBackend createAppPaymentRepository() {

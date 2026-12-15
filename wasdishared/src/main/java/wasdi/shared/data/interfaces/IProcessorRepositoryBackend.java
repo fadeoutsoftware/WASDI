@@ -2,6 +2,7 @@ package wasdi.shared.data.interfaces;
 
 import java.util.List;
 
+import wasdi.shared.business.aimodels.AITrainingProcessor;
 import wasdi.shared.business.processors.Processor;
 
 /**
@@ -18,6 +19,12 @@ public interface IProcessorRepositoryBackend {
 	boolean updateProcessor(Processor oProcessor);
 
 	List<Processor> getProcessorByUser(String sUserId);
+
+	List<Processor> getProcessorsByUserAndType(String sUserId, String sType);
+
+	List<AITrainingProcessor> getAITrainingProcessors();
+
+	AITrainingProcessor getAITrainingProcessor(String sProcessorId);
 
 	List<Processor> findProcessorsByPartialName(String sPartialName);
 

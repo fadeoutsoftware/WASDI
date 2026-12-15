@@ -14,163 +14,167 @@ public class Processor {
 	/**
 	 * Identifier of the processor
 	 */
-	private String processorId;
+	protected String processorId;
 
 	/**
 	 * User owner of the processor
 	 */
-	private String userId;
+	protected String userId;
 	/**
 	 * Processor Name
 	 */
-	private String name;
+	protected String name;
 	/**
 	 * Processor Friendly Name
 	 */
-	private String friendlyName;
+	protected String friendlyName;
 	/**
 	 * Processor Version
 	 */
-	private String version;
+	protected String version;
 	/**
 	 * Processor Description
 	 */
-	private String description;
+	protected String description;
 	/**
 	 * http port assigned to the processor
 	 */
-	private int port;
+	protected int port;
 	/**
 	 * Processor type
 	 */
-	private String type;
+	protected String type;
 	/**
 	 * Processor first deploy nodeCode
 	 */
-	private String nodeCode;
+	protected String nodeCode;
 	
 	/**
 	 * Processor first deploy nodeUrl
 	 */
-	private String nodeUrl;
+	protected String nodeUrl;
 
 	/**
 	 * timeoutMs: 3 hours by default
 	 */
-	private long timeoutMs = 1000l*60l*60l*3l;
+	protected long timeoutMs = 1000l*60l*60l*3l;
 	
 	/**
 	 * Price for on-demand execution
 	 */
-	private Float ondemandPrice = 0.0f;
+	protected Float ondemandPrice = 0.0f;
 	
 	/**
 	 * Price for a subscription
 	 */
-	private Float subscriptionPrice = 0.0f; 
+	protected Float subscriptionPrice = 0.0f; 
 	
 	/**
 	 * Price per square kilometre
 	 */
-	private Float pricePerSquareKm = 0.0f;
+	protected Float pricePerSquareKm = 0.0f;
 	
 	/**
 	 * Name of the parameter that represents the area (optional)
 	 */
-	private String areaParameterName = "";
+	protected String areaParameterName = "";
 	
 	/**
 	 * Product id on Stripe
 	 */
-	private String stripeProductId = "";
+	protected String stripeProductId = "";
 	
 	/**
 	 * Stripe on demand payment link
 	 */
-	private String stripePaymentLinkId = "";
+	protected String stripePaymentLinkId = "";
 	
 	/**
 	 * Application external link
 	 */
-	private String link = "";
+	protected String link = "";
 	
 	/**
 	 * Application reference email
 	 */
-	private String email = "";
+	protected String email = "";
 	
 	/**
 	 * Upload Date
 	 */
-	private Double uploadDate;
+	protected Double uploadDate;
 	
 	/**
 	 * Last Update Date
 	 */
-	private Double updateDate;
+	protected Double updateDate;
 	
 	/**
 	 * Flag to know if it is public or not
 	 */
-	private int isPublic = 1;
+	protected int isPublic = 1;
 		
 	/**
 	 * Sample JSON Parameter
 	 */
-	private String parameterSample="";
+	protected String parameterSample="";
 	
 	/**
 	 * Flag to know if the application must be shown in the store or not
 	 */
-	private boolean showInStore = false;
+	protected boolean showInStore = false;
 	
 	/**
 	 * Long description
 	 */
-	private String longDescription = "";
+	protected String longDescription = "";
 	
 	/**
 	 * If the application has no logo it has a placeholder image. Here there is stored 
 	 * the random placeholder image index assigned once for each processor
 	 */
-	private int noLogoPlaceholderIndex = -1;
+	protected int noLogoPlaceholderIndex = -1;
 	
 	/**
 	 * Name of the logo image if present
 	 */
-	private String logo = "";
+	protected String logo = "";
 	
 	/**
 	 * Type of the source used by the processor.
 	 * Supported values: UPLOAD, GIT.
 	 */
-	private String sourceType = ProcessorSourceTypes.UPLOAD;
+	protected String sourceType = ProcessorSourceTypes.UPLOAD;
 	
 	/**
 	 * Optional public Git repository URL used for a Git-backed processor.
 	 */
-	private String gitRepositoryUrl = "";
+	protected String gitRepositoryUrl = "";
 	
 	/**
 	 * Flag to determine if the processor requires a GPU or not
 	 */
-	private HwRequirements hwRequirements = new HwRequirements();
-	private String runpodEndpointId;
+	protected HwRequirements hwRequirements = new HwRequirements();
+	
+	/**
+	 * Run pod dedicated end point id. Indeed should be more general
+	 */
+	protected String runpodEndpointId;
 	
 	/**
 	 * Log of the build operations
 	 */
-	private ArrayList<String> buildLogs = new ArrayList<String>();
+	protected ArrayList<String> buildLogs = new ArrayList<String>();
 	
 	/**
 	 * Flag to keep track of an ongoing deployment/redeployment
 	 */
-	private boolean isDeploymentOngoing = false;
+	protected boolean isDeploymentOngoing = false;
 	
 	/**
 	 * List of associated categories
 	 */
-	private ArrayList<String> categories = new ArrayList<String>();
+	protected ArrayList<String> categories = new ArrayList<String>();
 	
 	public ArrayList<String> getCategories() {
 		return categories;

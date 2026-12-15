@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import wasdi.shared.business.aimodels.AITrainingProcessor;
 import wasdi.shared.business.processors.Processor;
 import wasdi.shared.config.WasdiConfig;
 import wasdi.shared.data.interfaces.IProcessorRepositoryBackend;
@@ -74,6 +75,21 @@ public class SqliteProcessorRepositoryBackend extends SqliteRepository implement
 		}
 
 		return new ArrayList<>();
+	}
+
+	@Override
+	public List<Processor> getProcessorsByUserAndType(String sUserId, String sType) {
+		throw new UnsupportedOperationException("getProcessorsByUserAndType is not supported by SQLite yet");
+	}
+
+	@Override
+	public List<AITrainingProcessor> getAITrainingProcessors() {
+		throw new UnsupportedOperationException("getAITrainingProcessors is not supported by SQLite yet");
+	}
+
+	@Override
+	public AITrainingProcessor getAITrainingProcessor(String sProcessorId) {
+		throw new UnsupportedOperationException("getAITrainingProcessor is not supported by SQLite yet");
 	}
 
 	@Override
