@@ -120,9 +120,17 @@ public class QueryExecutorNoaaNcei extends QueryExecutor {
                 return null;
             }
 
+            int iOffset = Integer.parseInt(oQuery.getOffset());
+            int iLimit = Integer.parseInt(oQuery.getLimit());
+
+            int iStart = iOffset;
+            int iEnd = iStart + iLimit;
+
             String sFormat = oQueryVM.sensorMode;
 
             List<NoaaStation> oStations = getStations(oQueryVM.north, oQueryVM.west, oQueryVM.south, oQueryVM.east);
+
+            oStations = oStations.subList(iStart, Math.min(iEnd, oStations.size()));
 
             return oStations.stream()
                     .map(oStation -> buildResult(oStation, sYear, sFormat, sObservation))

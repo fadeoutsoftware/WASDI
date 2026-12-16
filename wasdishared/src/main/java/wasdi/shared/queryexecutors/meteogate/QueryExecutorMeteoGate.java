@@ -91,7 +91,9 @@ public class QueryExecutorMeteoGate extends EDRQueryExecutor{
 
             sQueryParametersBuilder.append("&standard_name=" + sObservation);
 
-            String sUrl = this.m_sMeteoGateBaseUrl + "/collections/observations/locations?" + sQueryParametersBuilder.toString();
+            String sUrl = this.m_sMeteoGateBaseUrl 
+                + "/collections/observations/locations?"
+                + sQueryParametersBuilder.toString();
             WasdiLog.debugLog("QueryExecutorMeteoGate.getStations. URL: " + sUrl);
 
             HttpCallResponse oResponse = httpGet(sUrl);
@@ -189,9 +191,14 @@ public class QueryExecutorMeteoGate extends EDRQueryExecutor{
 
             WasdiLog.debugLog("QueryExecutorMeteoGate.executeAndRetrieve. Features count: " + aoFeatures.length());
 
-            List<QueryResultViewModel> aoResults = new ArrayList<>();
+            int iOffset = Integer.parseInt(oQuery.getOffset());
+            int iLimit = Integer.parseInt(oQuery.getLimit());
 
-            for (int i = 0; i < aoFeatures.length(); i++) {
+            List<QueryResultViewModel> aoResults = new ArrayList<>();
+            int iStart = iOffset;
+            int iEnd = iStart + iLimit;
+
+            for (int i = iStart; i < Math.min(iEnd, aoFeatures.length()); i++) {
                 JSONObject oFeature = aoFeatures.optJSONObject(i);
                 QueryResultViewModel oResult = new QueryResultViewModel();
 
