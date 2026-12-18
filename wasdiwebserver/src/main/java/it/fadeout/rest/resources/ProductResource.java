@@ -1099,11 +1099,11 @@ public class ProductResource {
 
             if (bDeleteLayer) {
             	
-            	try {
-                    // Delete layerId on Geoserver
-                    GeoServerManager oGeoServerManager = new GeoServerManager();
-                    
+            	try {                    
                     if (aoPublishedBands != null) {
+                        // Delete layerId on Geoserver
+                        GeoServerManager oGeoServerManager = new GeoServerManager();
+                    	
                         // For all the published bands
                         for (PublishedBand oPublishedBand : aoPublishedBands) {
                             try {
